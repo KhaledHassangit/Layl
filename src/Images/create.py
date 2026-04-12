@@ -25,7 +25,7 @@ def create_category(request):
         else:
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     except Exception as error:
-        return Response({"message": f"An error occurred: {error}"}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"message": "An internal error occurred."}, status=status.HTTP_400_BAD_REQUEST)
     
 @api_view(['POST'])
 @permission_classes([permissions.IsAdminUser])
@@ -46,7 +46,7 @@ def create_subcategory(request):
         else:
             return Response(serializer.errors, status= status.HTTP_400_BAD_REQUEST)
     except Exception as error:
-        return Response({"message": f"An error occurred: {error}"}, status= status.HTTP_400_BAD_REQUEST)
+        return Response({"message": "An internal error occurred."}, status= status.HTTP_400_BAD_REQUEST)
 
 @api_view(['POST'])
 @permission_classes([permissions.IsAdminUser])
@@ -103,7 +103,7 @@ def create_product(request):
         else:
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     except Exception as error:
-        return Response({"message": f"An error occurred: {error}"}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"message": "An internal error occurred."}, status=status.HTTP_400_BAD_REQUEST)
     try:
         images_data = request.FILES.getlist('imgs', [])
         colors_data = request.data.get('colors', '[]')  # Default to empty JSON array
@@ -150,4 +150,4 @@ def create_product(request):
         else:
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     except Exception as error:
-        return Response({"message": f"An error occurred: {error}"}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"message": "An internal error occurred."}, status=status.HTTP_400_BAD_REQUEST)
